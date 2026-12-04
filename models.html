@@ -1,0 +1,262 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>造型研习室 · 方锥穿插体</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#292c26;font:16px system-ui,"Microsoft YaHei",sans-serif}header{height:65px;border-bottom:1px solid #ceccc2;display:flex;align-items:center;justify-content:space-between;padding:0 4vw}header strong{letter-spacing:.16em}i{font-style:normal;color:#a24a2c}main{max-width:1600px;margin:auto;padding:24px 4vw}h1,h2{font-family:Georgia,"Songti SC","SimSun",serif}h1{font-size:clamp(30px,3.2vw,54px);margin:0 0 4px}p{line-height:1.7;color:#565a50;margin:4px 0 12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 284px;border:1px solid #c9c7bb;background:#f2efe4}.stage{position:relative;min-width:0;height:clamp(490px,67vh,830px);background:radial-gradient(ellipse,#faf8ed,#ebe7d9)}canvas{width:100%;height:100%;touch-action:none;cursor:grab}.caption,.zoom{position:absolute;background:#f7f5ebed;border:1px solid #cbc8bb;padding:6px 11px}.caption{top:18px;left:18px;font-size:14px;pointer-events:none}.zoom{bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;border-radius:24px}.zoom button{border:0;background:transparent}.zoom output{font:14px monospace}aside{border-left:1px solid #c9c7bb;padding:20px;background:#fbfaf5}h2{font-size:21px;margin:0 0 12px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #c5c4b8;border-radius:5px;padding:6px 10px;background:#faf9f3}button:hover{border-color:#954629}button.on{background:#393e34;color:white}.tabs{display:flex;gap:6px}.tabs button{flex:1}section+section{border-top:1px solid #d5d3c8;margin-top:17px;padding-top:16px}label{display:flex;align-items:center;gap:9px;margin:9px 0}input{accent-color:#994c31}input[type=range]{width:100%}.refs{display:flex;gap:8px}.refs button{width:50%;padding:3px;font-size:14px}.refs img{display:block;width:100%;height:76px;object-fit:cover;margin-bottom:3px}footer{margin:12px 0;color:#606558;font-size:14px}dialog{max-width:92vw;border:0;background:#f7f5ee}dialog img{display:block;max-width:85vw;max-height:75vh;margin:10px auto}@media(max-width:780px){.layout{grid-template-columns:1fr}.stage{height:60vh;min-height:390px}aside{border-left:0;border-top:1px solid #ccc}.refs img{height:110px}}
+</style><style>:root{--ink:#23332f;--muted:#576962;--edge:#d6d8cf;--paper:#f2f1e9}
+body{background:#edf0e9;color:var(--ink)}header{height:54px;background:#1e322e;color:#f5f3e8;padding:0 max(3vw,20px);border:0}header i{color:#e59b70}header button{color:white;background:transparent;border-color:#768780;border-radius:99px;font-size:14px;padding:6px 17px}main{padding:clamp(18px,2.4vh,30px) 3vw}h1{font-weight:650;letter-spacing:.045em;font-size:clamp(32px,3.3vw,54px)}main>p{margin-bottom:18px}.layout{border:1px solid #c7cfc4;border-radius:17px;overflow:hidden;box-shadow:0 12px 40px #1b382210;grid-template-columns:minmax(0,1fr) clamp(280px,23vw,360px)}.stage{height:100%;min-height:clamp(540px,68vh,830px);background:radial-gradient(ellipse at 43% 42%,#fbfaf3,#e6e5d9)}.stage canvas{position:absolute;inset:0}.caption{border:0;background:transparent;color:#59695f;letter-spacing:.12em}.zoom{background:#24352f;color:white;border:0;box-shadow:0 4px 16px #142c2820;padding:5px 10px;bottom:18px}.zoom button{color:white;font-size:15px}.zoom button:hover{background:#41534a}.zoom output{min-width:4ch;text-align:center}aside{background:#fcfcf7;padding:clamp(17px,1.6vw,27px)}h2{font:650 17px system-ui;letter-spacing:.05em}.tabs{background:#ebeee6;padding:4px;border-radius:10px}.tabs button{border:0;background:transparent;border-radius:7px}.tabs button.on{background:#324d41;color:white}.tabs+p{margin:10px 0 0;font-size:14px}.refs button{border-radius:8px;overflow:hidden;background:#f1f2ea;border-color:#d8ded2}.refs img{border-radius:5px;height:65px}input{accent-color:#426d56}label{font-size:15px}#families{padding-left:14px;border-left:2px solid #c8d2c5;margin-left:5px}#families label:nth-child(1){color:#914b31}#families label:nth-child(2){color:#246762}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #c2784f;outline-offset:2px}dialog{border-radius:14px}dialog::backdrop{background:#10231dc7}footer{text-align:center}section+section{border-color:var(--edge)}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.stage{min-height:48vh;height:48vh}main{padding:14px}.caption{top:8px;left:7px}.zoom{bottom:8px}}
+#families label:nth-child(1){color:#466e92}
+.caption{pointer-events:auto}.caption select{font:inherit;color:#284237;background:#fafbf4;border:1px solid #acb7ab;border-radius:7px;padding:7px 9px}
+#shape{width:100%;font:inherit;border:1px solid #b8c3b7;border-radius:7px;color:#274438;background:#f1f4ed;padding:8px}
+</style><style>
+.choices{display:none}
+@media(min-width:600px) and (max-width:1450px), (pointer:coarse) and (min-width:600px){
+*{box-sizing:border-box}body{height:100vh;height:100dvh;display:flex;flex-direction:column;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{flex:0 0 48px;padding:0 16px}header button{min-height:42px}main{flex:1;min-height:0;width:100%;max-width:none;display:flex;flex-direction:column;padding:8px 12px}main>h1{font-size:23px;margin:0 0 6px}main>p,#hint,.refs img,aside section:nth-child(4)>label{display:none}
+.layout{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) 288px;grid-template-rows:minmax(0,1fr)}
+.stage{min-height:0;height:100%}aside{display:flex;flex-direction:column;justify-content:space-evenly;gap:4px;padding:8px 12px}
+aside section+section{margin:0;padding:4px 0 0}aside h2,aside section>label[for=shape]{font-size:15px;margin:0 0 2px}
+#shape,#gesture{display:none}.choices{display:flex;gap:3px}.choices button,.tabs button,.refs button,.zoom button{min-height:44px;min-width:44px}.choices button{flex:1;padding:3px;font-size:14px;border:0}.choices button[aria-pressed=true]{background:#324d41;color:white}
+.caption{padding:3px;top:8px;left:8px;background:#f5f6edee;border-radius:8px}.tabs{padding:0}aside label{margin:0;min-height:44px;font-size:14px}#families{display:grid;grid-template-columns:1fr 1fr;padding:0;border:0;margin:0}#families[hidden]{display:none}#families label{gap:4px}input[type=range]{height:38px;margin:0}.zoom{padding:2px 6px;gap:3px}.refs button{font-size:14px}.refs{gap:4px}footer{font-size:13px;margin:3px 0 0}
+}
+@media(min-width:600px) and (orientation:portrait){.layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px 16px;border-left:0;border-top:1px solid #c7cfc4;padding:10px 14px}aside section+section{border:0;padding:0}aside section:nth-child(3){grid-row:span 2}#families{grid-template-columns:1fr 1fr}}
+body.focus-mode header strong,body.focus-mode main>h1,body.focus-mode footer{display:none}body.focus-mode header{height:44px;min-height:44px;justify-content:flex-end}
+</style><style>
+.actions{display:flex;align-items:center;gap:8px}.zoom{left:auto;right:8px;bottom:8px;transform:none;background:rgba(30,49,42,.62);box-shadow:none;padding:0 4px;gap:0}.zoom output{font-size:12px}.zoom button{font-size:14px;padding:4px 7px;min-width:36px;min-height:36px}.zoom #reset{border-left:1px solid #ffffff55;border-radius:0 16px 16px 0}
+aside{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable}aside input[type=range]{touch-action:pan-y}.stage canvas{touch-action:none;-webkit-user-select:none;user-select:none}
+body.panel-closed .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}body.panel-closed #controls{display:none}
+@media (orientation:landscape) and (max-height:850px){
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+header,body.focus-mode header{height:44px;min-height:44px;flex:0 0 44px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));justify-content:space-between}
+header strong,body.focus-mode header strong{display:block;font-size:15px}header button{min-height:36px}
+main{display:flex;flex-direction:column;flex:1;min-height:0;max-width:none;width:100%;padding:4px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+main>h1,main>p,footer{display:none}.layout{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) clamp(225px,31vw,300px);grid-template-rows:minmax(0,1fr);border-radius:10px}
+.stage{height:100%;min-height:0}.stage canvas{position:absolute;inset:0}.layout aside{display:block;border-top:0;border-left:1px solid #c7cfc4;padding:8px 12px}.layout aside section+section{margin:6px 0 0;padding:6px 0 0}.layout aside section>label,.layout aside label{min-height:38px}.refs img,#hint{display:none}
+#shape,#gesture{display:none}.choices{display:flex;gap:3px}.choices button{flex:1;padding:4px;font-size:14px;min-height:40px}.choices button[aria-pressed=true]{background:#324d41;color:white}
+}
+@media(orientation:portrait){body.panel-closed main{display:flex;flex-direction:column;height:calc(100dvh - 52px)}body.panel-closed .layout{flex:1;min-height:0}body.panel-closed .stage{height:100%;min-height:0}}
+</style><style>#model{width:100%;font:inherit;color:#274438;background:#edf2e9;border:1px solid #b8c3b7;border-radius:7px;padding:7px}#controls [hidden]{display:none!important}</style><header><strong><i>◩</i>　造型研习室</strong><div class="actions"><button id="panel" aria-controls="controls" aria-expanded="true">收起面板</button><button id="full">全屏演示</button></div></header><main><h1>方锥穿插体</h1><p>旋转观察斜置方柱与四棱锥的相贯线。</p><div class="layout"><div class="stage"><canvas aria-label="可旋转的三维方锥穿插体" tabindex="0"></canvas><div class="zoom"><button id="minus" aria-label="缩小">−</button><output></output><button id="plus" aria-label="放大">＋</button><button id="reset" title="一键复原位置" aria-label="一键复原位置">复位</button></div></div><aside id="controls"><section><label for="model"><strong>选择模型</strong></label><select id="model"><option value="original">方锥穿插体</option><option value="cube">正方体</option><option value="cylinder">圆柱体</option><option value="cross">十字穿插体</option></select></section><section><label for="shape"><strong>显示形体</strong></label><select id="shape"><option value="both">组合体</option><option value="beam">仅长方体（方柱）</option><option value="pyramid">仅四棱锥</option></select><div class="choices" role="group" aria-label="显示形体" data-for="shape"><button type="button" data-value="both" aria-pressed="true">组合体</button><button type="button" data-value="beam" aria-pressed="false">长方体</button><button type="button" data-value="pyramid" aria-pressed="false">四棱锥</button></div></section><section><h2>观察方式</h2><div class="tabs"><button class="on" id="solid">明暗</button><button id="wire">结构</button></div><p id="hint">观察顶面、侧面与方锥斜面的明暗分界。</p></section><section><h2>结构与透视</h2><label><input type="checkbox" id="guides" checked>向后延伸透视线</label><div id="families"><label><input type="checkbox" checked id="along">方柱长棱</label><label><input type="checkbox" id="across">方柱进深</label><label><input type="checkbox" id="slant" checked>端面斜棱</label><label><input type="checkbox" id="foot">方锥底边</label></div><label><input type="checkbox" id="seam" checked>强调相贯线</label></section><section><h2>形体分解</h2><label for="split">横向抽出方柱（正方形截面）</label><input type="range" id="split" min="0" max="100" value="0"></section><section><h2>拖动方式</h2><select id="gesture" aria-label="画布拖动方式"><option value="orbit">自由旋转</option><option value="pan">平移画面</option><option value="x">绕 X 轴旋转</option><option value="y">绕 Y 轴旋转</option><option value="z">绕 Z 轴旋转</option></select><div class="choices" role="group" aria-label="拖动方式" data-for="gesture"><button type="button" data-value="orbit" aria-pressed="true">旋转</button><button type="button" data-value="pan" aria-pressed="false">平移</button><button type="button" data-value="x" aria-pressed="false">X 轴</button><button type="button" data-value="y" aria-pressed="false">Y 轴</button><button type="button" data-value="z" aria-pressed="false">Z 轴</button></div></section><section><h2>图稿对照</h2><div class="refs"><button data-src=""><img src="" alt="">明暗原图</button><button data-src=""><img src="" alt="">穿插结构原稿</button></div></section></aside></div><footer>单指拖动旋转 · 双指捏合缩放、同向移动平移</footer></main><dialog><button id="close">关闭</button><img alt="参考图放大"></dialog><script>const dot3=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
+const sub3=(a,b)=>a.map((v,i)=>v-b[i]);
+const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const mix3=(a,b,t)=>a.map((x,i)=>x+t*(b[i]-x));
+function squareBeam(base,tip,shift){
+  const middle=2.822348,halfLength=2.29712;
+  const radius=Math.max(...base.map(v=>v[2]))*(1-middle/tip[1]);
+  // A square drawn by its diagonal vertices has exact shared symmetry planes.
+  const ring=[[-radius,0],[0,-radius],[radius,0],[0,radius]];
+  const vertex=(x,i)=>[x+shift,middle+ring[i][0],ring[i][1]];
+  return [[-1,1],[1,1],[1,0],[-1,0],[-1,2],[1,2],[1,3],[-1,3]].map(([end,i])=>vertex(end*halfLength,i));
+
+}
+function surfaceSeam(a,b){
+  const normal=p=>cross3(sub3(p[1],p[0]),sub3(p[2],p[0]));
+  const na=normal(a),nb=normal(b),direction=cross3(na,nb),size=Math.hypot(...direction);
+  if(size<1e-8)return;
+  const unit=direction.map(n=>n/size);
+  function cut(poly,origin,n){
+    const points=[];
+    poly.forEach((p,i)=>{
+      const q=poly[(i+1)%poly.length],d=dot3(sub3(p,origin),n),e=dot3(sub3(q,origin),n);
+      if(Math.abs(d)<1e-8)points.push(p);
+      if(d*e<0)points.push(mix3(p,q,d/(d-e)));
+    });
+    return points.sort((p,q)=>dot3(sub3(p,q),unit));
+  }
+  const x=cut(a,b[0],nb),y=cut(b,a[0],na);
+  if(x.length<2||y.length<2)return;
+  const start=dot3(x[0],unit)>dot3(y[0],unit)?x[0]:y[0];
+  const end=dot3(x.at(-1),unit)<dot3(y.at(-1),unit)?x.at(-1):y.at(-1);
+  if(dot3(sub3(end,start),unit)>1e-7)return [start,end];
+}
+</script><script>const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d');
+let angle=.573365,eye=.332545,zoom=1,wire=false;
+let rx=0,ry=0,rz=0,panX=0,panY=0;
+const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
+function draw(){
+ const w=canvas.width=Math.round(canvas.clientWidth),h=canvas.height=Math.round(canvas.clientHeight);
+ const model=$('#model').value,original=model==='original', selected=$('#shape').value,beam=original&&selected!=='pyramid',pyramid=original&&selected!=='beam';
+ const shift=(original&&selected==='both'?+$('#split').value:0)/100*5.1,dist=17.6907+shift,scaleFit=Math.min(w/460,h/555);
+ const f=1217.748*scaleFit*zoom,cs=Math.cos(angle),sn=Math.sin(angle),cp=Math.cos(eye),sp=Math.sin(eye);
+ const ax=Math.cos(rx),bx=Math.sin(rx),ay=Math.cos(ry),by=Math.sin(ry),az=Math.cos(rz),bz=Math.sin(rz);
+ const project=([x,y,z])=>{
+   x-=shift*.46;y-=({cube:1.55,cylinder:1.12,cross:2.25}[model]??2.7);
+   [y,z]=[ax*y-bx*z,bx*y+ax*z];
+   [x,z]=[ay*x+by*z,-by*x+ay*z];
+   [x,y]=[az*x-bz*y,bz*x+az*y];
+   const forward=x*sn+z*cs,d=dist-forward*cp-y*sp;
+   return [panX+w/2+f*(x*cs-z*sn)/d,panY+h*.46+f*(forward*sp-y*cp)/d,1/d];
+ };
+ const radius=1.626055*Math.SQRT2;
+ const base=[[-radius,0,0],[0,0,-radius],[radius,0,0],[0,0,radius]],tip=[0,5.45,0];
+ const midHeight=2.822348,box=squareBeam(base,tip,shift);
+ const pyramidFaces=base.map((v,i)=>[v,base[(i+1)%4],tip]);
+ const beamFaces=[box.slice(0,4),box.slice(4),...base.map((_,i)=>[box[i],box[(i+1)%4],box[(i+1)%4+4],box[i+4]])];
+ const faces=[],edges=[],light=original?[-.62,.94,-.35]:[-.75,1,.45];
+ function face(v,center){
+   const sub=(a,b)=>a.map((n,i)=>n-b[i]),a=sub(v[1],v[0]),b=sub(v[2],v[0]);
+   const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+   const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+   const outward=Math.sign(dot(n,sub(v[0],center)));
+   const diffuse=Math.max(0,outward*dot(n,light)/(Math.hypot(...n)*Math.hypot(...light)));
+   faces.push([v,83+166*Math.pow(diffuse,.73)]);
+ }
+ const pc=[0,1,0],bc=[shift,midHeight,0];
+ if(pyramid){
+   face(base,pc);
+   pyramidFaces.forEach((side,i)=>{face(side,pc);edges.push([base[i],base[(i+1)%4]],[base[i],tip])});
+ }
+ if(beam){
+   beamFaces.forEach(side=>face(side,bc));
+   for(let i=0;i<4;i++){const j=(i+1)%4;edges.push([box[i],box[j]],[box[i+4],box[j+4]],[box[i],box[i+4]])}
+ }
+ const extraSeams=[];
+ function prism(lower,upper,center){
+   const sides=lower.map((v,i)=>{const j=(i+1)%lower.length;edges.push([v,lower[j]],[upper[i],upper[j]],[v,upper[i]]);return [v,lower[j],upper[j],upper[i]]});
+   const polygons=[lower,upper,...sides];polygons.forEach(p=>face(p,center));return polygons;
+ }
+ if(model==='cube'||model==='cross'){
+   const cube=model==='cube',half=cube?1.55:.72,height=cube?3.1:4.5;
+   const lower=[[-half,0,-half],[half,0,-half],[half,0,half],[-half,0,half]];
+   const vertical=prism(lower,lower.map(([x,y,z])=>[x,height,z]),[0,height/2,0]);
+   if(!cube){
+     const ring=[[-.99,0],[0,.99],[.99,0],[0,-.99]];
+     const end=x=>ring.map(([y,z])=>[x,height/2+y,z]);
+     const horizontal=prism(end(-2.28),end(2.28),[0,height/2,0]);
+     for(const a of vertical)for(const b of horizontal){const hit=surfaceSeam(a,b);if(hit)extraSeams.push(hit)}
+   }
+ }
+ if(model==='cylinder'){
+   const n=64,r=1.12,half=2.12;
+   const ring=x=>Array.from({length:n},(_,i)=>{const t=2*Math.PI*i/n;return [x,r+r*Math.cos(t),r*Math.sin(t)]});
+   const a=ring(-half),b=ring(half),center=[0,r,0],sign=[];
+   face(a,center);face(b,center);
+   for(let i=0;i<n;i++){const j=(i+1)%n;face([a[i],a[j],b[j],b[i]],center);edges.push([a[i],a[j]],[b[i],b[j]]);
+     const [p,q,t]=[a[i],a[j],b[j]].map(project);sign.push(Math.sign((q[0]-p[0])*(t[1]-p[1])-(q[1]-p[1])*(t[0]-p[0])));
+   }
+   for(let i=0;i<n;i++)if(sign[i]!==sign[(i+n-1)%n])edges.push([a[i],b[i]]);
+ }
+ const depth=new Float32Array(w*h),img=ctx.createImageData(w,h),pix=img.data;
+ function triangle(a,b,c,t){const det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(det)<.001)return;
+ for(let y=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1])));y<=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])));y++)
+ for(let x=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0])));x<=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0])));x++){
+ let u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/det,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/det,s=1-u-v;if(Math.min(u,v,s)<0)continue;
+ let k=y*w+x,d=u*a[2]+v*b[2]+s*c[2];if(d<=depth[k])continue;depth[k]=d;let grain=((x*37+y*73+x*y*3)%19)-9,hat=((x+y*2)%9<2?-.11:0)*(250-t);let val=wire?232:t+grain*.63+hat;
+ pix[4*k]=val+4;pix[4*k+1]=val+2;pix[4*k+2]=val-5;pix[4*k+3]=wire?98:255;
+ }}
+ for(const [verts,t] of faces){let p=verts.map(project);for(let i=1;i<p.length-1;i++)triangle(p[0],p[i],p[i+1],t)}
+ ctx.putImageData(img,0,0);
+ if(!wire){
+   ctx.save();ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#65625455';
+   const ground=v=>project([v[0]-v[1]*light[0]/light[1],0,v[2]-v[1]*light[2]/light[1]]);
+   ctx.beginPath();
+   for(const [vs] of faces){
+     const pts=vs.map(ground);
+     const area=pts.reduce((a,v,i)=>{let n=pts[(i+1)%pts.length];return a+v[0]*n[1]-n[0]*v[1]},0);
+     if(area<0)pts.reverse();
+     pts.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();
+   }
+   ctx.fill();ctx.restore();
+ }
+ function line(a,b,color,width=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.stroke();ctx.setLineDash([])}
+ function edge(v,u,seam=false){let a=project(v),b=project(u),n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])),last=a;
+ for(let i=1;i<=n;i++){let k=i/n,p=a.map((v,j)=>v+(b[j]-v)*k),x=Math.round(p[0]),y=Math.round(p[1]);let visible=x>=0&&x<w&&y>=0&&y<h&&p[2]+.00045>=depth[y*w+x];if(visible||(wire&&i%9<5))line(last,p,visible?'#403e35':'#97958a',visible?(seam?2.35:1.45):1);last=p}}
+ edges.forEach(e=>edge(...e));extraSeams.forEach(e=>edge(...e,true));
+ if(beam && pyramid && $('#seam').checked)for(const p of pyramidFaces)for(const b of beamFaces){
+   const segment=surfaceSeam(p,b);if(segment)edge(...segment,true);
+ }
+ if($('#guides').checked){
+   ctx.save();ctx.globalCompositeOperation='destination-over';
+   function extend(points,pairs,color){
+     for(const [i,j] of pairs){
+       let a=project(points[i]),b=project(points[j]);
+       if(a[2]<b[2])[a,b]=[b,a];
+       const delta=a[2]-b[2],dx=b[0]-a[0],dy=b[1]-a[1];
+       
+       const t=Math.min(b[2]/Math.max(delta,1e-12),2*Math.hypot(w,h)/(Math.hypot(dx,dy)||1));
+       line(b,[b[0]+t*dx,b[1]+t*dy],color,1.15,[6,5]);
+     }
+
+   }
+   if(beam && $('#along').checked)extend(box,[[0,1],[3,2],[4,5],[7,6]],'#466e92','长棱');
+   if(beam && $('#across').checked)extend(box,[[0,3],[1,2],[4,7],[5,6]],'#2d7774','进深');
+   if(beam && $('#slant').checked)extend(box,[[0,4],[1,5],[2,6],[3,7]],'#b54843','斜棱');
+   if(pyramid && $('#foot').checked){extend(base,[[0,1],[2,3]],'#997941','底边甲');extend(base,[[1,2],[3,0]],'#726193','底边乙')}
+   ctx.restore();
+
+ }
+ $('output').value=Math.round(zoom*100)+'%';
+}
+function scale(n){zoom=cap(zoom*n,.02,2.7);draw()}
+function reset(){angle=$('#model').value==='cylinder'?.92:.573365;eye=$('#model').value==='cylinder'?.22:.332545;zoom=1;rx=ry=rz=panX=panY=0;$('#gesture').value='orbit';syncChoices();$('#split').value=0;draw()}
+function mode(v){wire=v;$('#solid').classList.toggle('on',!v);$('#wire').classList.toggle('on',v);$('#hint').textContent=v?'实线表示可见棱，虚线补出被遮挡的棱。':'观察顶面、侧面与方锥斜面的明暗分界。';draw()}
+$('#shape').onchange=()=>{
+ const shape=$('#shape').value;
+ for(const id of ['split','seam'])$('#'+id).disabled=shape!=='both';
+ for(const id of ['along','across','slant'])$('#'+id).disabled=shape==='pyramid';
+ $('#foot').disabled=shape==='beam';
+ draw();
+};
+$('#wire').onclick=()=>mode(true);$('#solid').onclick=()=>mode(false);$('#plus').onclick=()=>scale(1.15);$('#minus').onclick=()=>scale(1/1.15);$('#reset').onclick=canvas.ondblclick=reset;
+for(const id of ['#guides','#seam','#split','#along','#across','#slant','#foot'])$(id).oninput=()=>{$('#families').hidden=!$('#guides').checked;draw()};
+let last;
+function move(dx,dy,mode){
+  if(mode==='pan'){panX+=dx;panY+=dy}
+  else if(mode==='x')rx+=(dx-dy)*.01;
+  else if(mode==='y')ry+=dx*.01;
+  else if(mode==='z')rz+=dx*.01;
+  else{angle-=dx*.009;eye+=dy*.005}
+  draw();
+}
+canvas.oncontextmenu=e=>e.preventDefault();
+let previousTouch=null,mouseDrag=null;
+function sample(list){
+ const a=list[0],b=list[1];if(!a)return null;
+ return b?{n:2,x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}:{n:1,x:a.clientX,y:a.clientY};
+}
+function touchscreen(e){
+ if(e.cancelable)e.preventDefault();
+ const now=sample(e.touches),old=previousTouch;previousTouch=now;
+ if(e.type!=='touchmove'||!now||!old||now.n!==old.n)return;
+ if(now.n===1){move(now.x-old.x,now.y-old.y,$('#gesture').value);return}
+ const rect=canvas.getBoundingClientRect(),next=cap(zoom*now.d/Math.max(1,old.d),.02,2.7),factor=next/zoom;
+ const cx=rect.left+rect.width/2,cy=rect.top+rect.height*.46;
+ panX=now.x-cx-(old.x-cx-panX)*factor;panY=now.y-cy-(old.y-cy-panY)*factor;zoom=next;draw();
+}
+for(const type of ['touchstart','touchmove','touchend','touchcancel'])canvas.addEventListener(type,touchscreen,{passive:false});
+canvas.onpointerdown=e=>{if(e.pointerType==='touch')return;canvas.setPointerCapture(e.pointerId);mouseDrag={x:e.clientX,y:e.clientY,mode:e.shiftKey||e.button===2?'pan':$('#gesture').value}};
+canvas.onpointermove=e=>{if(!mouseDrag||e.pointerType==='touch')return;move(e.clientX-mouseDrag.x,e.clientY-mouseDrag.y,mouseDrag.mode);mouseDrag.x=e.clientX;mouseDrag.y=e.clientY};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerType!=='touch')mouseDrag=null};
+$('#panel').onclick=()=>{const closed=document.body.classList.toggle('panel-closed');$('#panel').setAttribute('aria-expanded',String(!closed));$('#panel').textContent=closed?'显示面板':'收起面板'};
+canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0015))};
+canvas.onkeydown=e=>{const steps={ArrowLeft:[-9,0],ArrowRight:[9,0],ArrowUp:[0,-9],ArrowDown:[0,9]};
+ if(steps[e.key]){e.preventDefault();move(...steps[e.key],e.shiftKey?'pan':$('#gesture').value)}};
+
+const refButtons=[...document.querySelectorAll('.refs button')];
+
+const studyLabel=refButtons[0].lastChild.textContent;
+
+function updateModel(){
+ const id=$('#model').value,original=id==='original',label=$('#model').selectedOptions[0].textContent;
+ for(const el of [$('#shape'),$('#guides'),$('#split')])el.closest('section').hidden=!original;
+ $('h1').textContent=label;document.title='造型研习室 · '+label;
+ $('main>p').textContent=original?'旋转观察斜置方柱与四棱锥的相贯线。':'旋转观察'+label+'的轮廓、结构与明暗。';
+ canvas.setAttribute('aria-label','可旋转的三维'+label);
+ refButtons[0].closest('section').hidden=!original;
+ refButtons[0].querySelector('img').src=refButtons[0].dataset.src;
+ refButtons[0].lastChild.textContent=original?studyLabel:label+'参考图';refButtons[1].hidden=!original;
+ reset();
+}
+$('#model').onchange=updateModel;
+fetch('index.html').then(r=>r.text()).then(html=>{
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ doc.querySelectorAll('.refs button').forEach((source,i)=>{
+   const url=source.dataset.src;
+   if(url&&url.startsWith('data:image/')){refButtons[i].dataset.src=url;refButtons[i].querySelector('img').src=url}
+ });
+}).catch(()=>refButtons[0].closest('section').hidden=true);
+
+const choiceGroups=document.querySelectorAll('.choices');
+function syncChoices(){choiceGroups.forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===$('#'+g.dataset.for).value))))}
+choiceGroups.forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=$('#'+g.dataset.for);s.value=b.dataset.value;s.dispatchEvent(new Event('change'));syncChoices()});
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen&&!document.body.classList.contains('focus-mode'))await document.documentElement.requestFullscreen();else throw Error()}catch{const on=document.body.classList.toggle('focus-mode');$('#full').textContent=on?'退出演示':'全屏演示'}};
+document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏演示';
+document.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{$('dialog img').src=b.dataset.src;$('dialog').showModal()});$('#close').onclick=()=>$('dialog').close();new ResizeObserver(draw).observe(canvas);
+</script></html>
