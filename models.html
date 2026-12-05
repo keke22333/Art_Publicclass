@@ -33,7 +33,7 @@ main>h1,main>p,footer{display:none}.layout{display:grid;flex:1;min-height:0;grid
 #shape,#gesture{display:none}.choices{display:flex;gap:3px}.choices button{flex:1;padding:4px;font-size:14px;min-height:40px}.choices button[aria-pressed=true]{background:#324d41;color:white}
 }
 @media(orientation:portrait){body.panel-closed main{display:flex;flex-direction:column;height:calc(100dvh - 52px)}body.panel-closed .layout{flex:1;min-height:0}body.panel-closed .stage{height:100%;min-height:0}}
-</style><style>#model{width:100%;font:inherit;color:#274438;background:#edf2e9;border:1px solid #b8c3b7;border-radius:7px;padding:7px}#controls [hidden]{display:none!important}</style><style>@media (orientation:landscape){#studyFamilies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}#studyFamilies label{margin:0;line-height:1.2}}#studyFamilies[hidden]{display:none!important}#rayA{accent-color:#e34249}#rayB{accent-color:#008ccc}#rayC{accent-color:#da9900}#rayD{accent-color:#689523}</style><style>#lighting{margin-top:6px}#lightToggle{border:1px solid #b8c8bb;border-radius:7px;padding:5px 12px}#lightCompass{display:block;width:110px;height:49px;margin:3px auto;cursor:default}#lightPanel label{display:grid;grid-template-columns:1fr auto;gap:0 4px}#lightPanel input{grid-column:1/-1;width:100%;touch-action:pan-y}#lightPanel output{font-variant-numeric:tabular-nums}</style><header><strong><i>◩</i>　造型研习室</strong><div class="actions"><button id="panel" aria-controls="controls" aria-expanded="true">收起面板</button><button id="full">全屏演示</button></div></header><main><h1>方锥穿插体</h1><p>旋转观察斜置方柱与四棱锥的相贯线。</p><div class="layout"><div class="stage"><canvas aria-label="可旋转的三维方锥穿插体" tabindex="0"></canvas><div class="zoom"><button id="minus" aria-label="缩小">−</button><output></output><button id="plus" aria-label="放大">＋</button><button id="reset" title="一键复原位置" aria-label="一键复原位置">复位</button></div></div><aside id="controls"><section><label for="model"><strong>选择模型</strong></label><select id="model"><option value="original">方锥穿插体</option><option value="cube">正方体</option><option value="cylinder">圆柱体</option><option value="cross">十字穿插体</option><option value="sphere">球体</option></select></section><section><label for="shape"><strong>显示形体</strong></label><select id="shape"><option value="both">组合体</option><option value="beam">仅长方体（方柱）</option><option value="pyramid">仅四棱锥</option></select><div class="choices" role="group" aria-label="显示形体" data-for="shape"><button type="button" data-value="both" aria-pressed="true">组合体</button><button type="button" data-value="beam" aria-pressed="false">长方体</button><button type="button" data-value="pyramid" aria-pressed="false">四棱锥</button></div></section><section><h2>观察方式</h2><div class="tabs"><button class="on" id="solid">明暗</button><button id="wire">结构</button></div><div id="lighting"><button id="lightToggle" aria-controls="lightPanel" aria-expanded="true">调节光源角度</button><div id="lightPanel"><canvas id="lightCompass" width="180" height="80" aria-label="光源方位示意，水平圆盘中心为模型"></canvas><label>水平方位 <output id="azOut">−55°</output><input id="lightAz" type="range" min="-180" max="180" value="-55"></label><label>照射仰角 <output id="elOut">48°</output><input id="lightEl" type="range" min="10" max="85" value="48"></label></div></div><p id="hint">观察顶面、侧面与方锥斜面的明暗分界。</p></section><section id="studyGuides" hidden><h2>透视辅助线</h2><label><input id="studyMaster" type="checkbox" checked>向后延伸透视线</label><div id="studyFamilies"><label><input id="rayA" type="checkbox" checked><span id="rayTextA"></span></label><label><input id="rayB" type="checkbox" checked><span id="rayTextB"></span></label><label><input id="rayC" checked type="checkbox"><span id="rayTextC"></span></label><label><input id="rayD" type="checkbox" checked><span id="rayTextD"></span></label><label id="sphereBoxLabel" hidden><input type="checkbox" id="sphereBox" checked>虚线外接正方体</label></div></section><section><h2>结构与透视</h2><label><input type="checkbox" id="guides" checked>向后延伸透视线</label><div id="families"><label><input type="checkbox" checked id="along">方柱长棱</label><label><input type="checkbox" id="across">方柱进深</label><label><input type="checkbox" id="slant" checked>端面斜棱</label><label><input type="checkbox" id="foot">方锥底边</label></div><label><input type="checkbox" id="seam" checked>强调相贯线</label></section><section><h2>形体分解</h2><label for="split">横向抽出方柱（正方形截面）</label><input type="range" id="split" min="0" max="100" value="0"></section><section><h2>拖动方式</h2><select id="gesture" aria-label="画布拖动方式"><option value="orbit">自由旋转</option><option value="pan">平移画面</option><option value="x">绕 X 轴旋转</option><option value="y">绕 Y 轴旋转</option><option value="z">绕 Z 轴旋转</option></select><div class="choices" role="group" aria-label="拖动方式" data-for="gesture"><button type="button" data-value="orbit" aria-pressed="true">旋转</button><button type="button" data-value="pan" aria-pressed="false">平移</button><button type="button" data-value="x" aria-pressed="false">X 轴</button><button type="button" data-value="y" aria-pressed="false">Y 轴</button><button type="button" data-value="z" aria-pressed="false">Z 轴</button></div></section><section><h2>图稿对照</h2><div class="refs"><button data-src=""><img src="" alt="">明暗原图</button><button data-src=""><img src="" alt="">穿插结构原稿</button></div></section></aside></div><footer>单指拖动旋转 · 双指捏合缩放、同向移动平移</footer></main><dialog><button id="close">关闭</button><img alt="参考图放大"></dialog><script>const dot3=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
+</style><style>#model{width:100%;font:inherit;color:#274438;background:#edf2e9;border:1px solid #b8c3b7;border-radius:7px;padding:7px}#controls [hidden]{display:none!important}</style><style>@media (orientation:landscape){#studyFamilies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4px}#studyFamilies label{margin:0;line-height:1.2}}#studyFamilies[hidden]{display:none!important}#rayA{accent-color:#e34249}#rayB{accent-color:#008ccc}#rayC{accent-color:#da9900}#rayD{accent-color:#689523}</style><style>#lighting{margin-top:6px}#lightToggle{border:1px solid #b8c8bb;border-radius:7px;padding:5px 12px}#lightCompass{display:block;width:110px;height:49px;margin:3px auto;cursor:grab;touch-action:none;user-select:none}#lightCompass:active{cursor:grabbing}#lightPanel label{display:grid;grid-template-columns:1fr auto;gap:0 4px}#lightPanel input{grid-column:1/-1;width:100%;touch-action:pan-y}#lightPanel output{font-variant-numeric:tabular-nums}</style><header><strong><i>◩</i>　造型研习室</strong><div class="actions"><button id="panel" aria-controls="controls" aria-expanded="true">收起面板</button><button id="full">全屏演示</button></div></header><main><h1>方锥穿插体</h1><p>旋转观察斜置方柱与四棱锥的相贯线。</p><div class="layout"><div class="stage"><canvas aria-label="可旋转的三维方锥穿插体" tabindex="0"></canvas><div class="zoom"><button id="minus" aria-label="缩小">−</button><output></output><button id="plus" aria-label="放大">＋</button><button id="reset" title="一键复原位置" aria-label="一键复原位置">复位</button></div></div><aside id="controls"><section><label for="model"><strong>选择模型</strong></label><select id="model"><option value="original">方锥穿插体</option><option value="cube">正方体</option><option value="cylinder">圆柱体</option><option value="cross">十字穿插体</option><option value="sphere">球体</option></select></section><section><label for="shape"><strong>显示形体</strong></label><select id="shape"><option value="both">组合体</option><option value="beam">仅长方体（方柱）</option><option value="pyramid">仅四棱锥</option></select><div class="choices" role="group" aria-label="显示形体" data-for="shape"><button type="button" data-value="both" aria-pressed="true">组合体</button><button type="button" data-value="beam" aria-pressed="false">长方体</button><button type="button" data-value="pyramid" aria-pressed="false">四棱锥</button></div></section><section><h2>观察方式</h2><div class="tabs"><button class="on" id="solid">明暗</button><button id="wire">结构</button></div><div id="lighting"><button id="lightToggle" aria-controls="lightPanel" aria-expanded="true">调节光源角度</button><div id="lightPanel"><canvas id="lightCompass" title="长按环绕，拖动调光，松开固定" width="180" height="80" aria-label="按住让光源环绕，拖动调节方位与高度"></canvas><label>水平方位 <output id="azOut">−55°</output><input id="lightAz" type="range" min="-180" max="180" value="-55"></label><label>照射仰角 <output id="elOut">48°</output><input id="lightEl" type="range" min="10" max="85" value="48"></label></div></div><p id="hint">观察顶面、侧面与方锥斜面的明暗分界。</p></section><section id="studyGuides" hidden><h2>透视辅助线</h2><label><input id="studyMaster" type="checkbox" checked>向后延伸透视线</label><div id="studyFamilies"><label><input id="rayA" type="checkbox" checked><span id="rayTextA"></span></label><label><input id="rayB" type="checkbox" checked><span id="rayTextB"></span></label><label><input id="rayC" checked type="checkbox"><span id="rayTextC"></span></label><label><input id="rayD" type="checkbox" checked><span id="rayTextD"></span></label><label id="sphereBoxLabel" hidden><input type="checkbox" id="sphereBox" checked>虚线外接正方体</label></div></section><section><h2>结构与透视</h2><label><input type="checkbox" id="guides" checked>向后延伸透视线</label><div id="families"><label><input type="checkbox" checked id="along">方柱长棱</label><label><input type="checkbox" id="across">方柱进深</label><label><input type="checkbox" id="slant" checked>端面斜棱</label><label><input type="checkbox" id="foot">方锥底边</label></div><label><input type="checkbox" id="seam" checked>强调相贯线</label></section><section><h2>形体分解</h2><label for="split">横向抽出方柱（正方形截面）</label><input type="range" id="split" min="0" max="100" value="0"></section><section><h2>拖动方式</h2><select id="gesture" aria-label="画布拖动方式"><option value="orbit">自由旋转</option><option value="pan">平移画面</option><option value="x">绕 X 轴旋转</option><option value="y">绕 Y 轴旋转</option><option value="z">绕 Z 轴旋转</option></select><div class="choices" role="group" aria-label="拖动方式" data-for="gesture"><button type="button" data-value="orbit" aria-pressed="true">旋转</button><button type="button" data-value="pan" aria-pressed="false">平移</button><button type="button" data-value="x" aria-pressed="false">X 轴</button><button type="button" data-value="y" aria-pressed="false">Y 轴</button><button type="button" data-value="z" aria-pressed="false">Z 轴</button></div></section><section><h2>图稿对照</h2><div class="refs"><button data-src=""><img src="" alt="">明暗原图</button><button data-src=""><img src="" alt="">穿插结构原稿</button></div></section></aside></div><footer>单指拖动旋转 · 双指捏合缩放、同向移动平移</footer></main><dialog><button id="close">关闭</button><img alt="参考图放大"></dialog><script>const dot3=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
 const sub3=(a,b)=>a.map((v,i)=>v-b[i]);
 const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const mix3=(a,b,t)=>a.map((x,i)=>x+t*(b[i]-x));
@@ -70,7 +70,22 @@ function surfaceSeam(a,b){
 let angle=.573365,eye=.332545,zoom=1,wire=false;
 let rx=0,ry=0,rz=0,panX=0,panY=0;
 const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
+const cameraGoal=()=>[angle,eye,rx,ry,rz,panX,panY,zoom];
+let cameraView=cameraGoal(),motion=0;
+function animateCamera(){
+ if(motion)return;
+ const start=cameraView.slice(),begin=performance.now();
+ function frame(time){
+   const t=Math.min(1,(time-begin)/125),ease=t*t*(3-2*t),goal=cameraGoal();
+   cameraView=goal.map((v,i)=>start[i]+(v-start[i])*ease);
+   draw();
+   motion=t<1?requestAnimationFrame(frame):0;
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){cameraView=cameraGoal();draw();return}
+ motion=requestAnimationFrame(frame);
+}
 function draw(){
+ const [angle,eye,rx,ry,rz,panX,panY,zoom]=cameraView;
  const w=canvas.width=Math.round(canvas.clientWidth),h=canvas.height=Math.round(canvas.clientHeight);
  const model=$('#model').value,original=model==='original', selected=$('#shape').value,beam=original&&selected!=='pyramid',pyramid=original&&selected!=='beam';
  const shift=((original||model==='cross')&&selected==='both'?+$('#split').value:0)/100*5.1,dist=17.6907+shift,scaleFit=Math.min(w/460,h/555);
@@ -240,11 +255,41 @@ function draw(){
  }
  $('output').value=Math.round(zoom*100)+'%';
 }
-function scale(n){zoom=cap(zoom*n,.02,2.7);draw()}
-function reset(){angle=$('#model').value==='cylinder'?.92:.573365;eye=$('#model').value==='cylinder'?.22:.332545;zoom=1;rx=ry=rz=panX=panY=0;$('#gesture').value='orbit';syncChoices();$('#split').value=0;draw()}
+function scale(n){zoom=cap(zoom*n,.02,2.7);animateCamera()}
+function reset(){angle=$('#model').value==='cylinder'?.92:.573365;eye=$('#model').value==='cylinder'?.22:.332545;zoom=1;rx=ry=rz=panX=panY=0;$('#gesture').value='orbit';syncChoices();$('#split').value=0;cancelAnimationFrame(motion);motion=0;cameraView=cameraGoal();draw()}
 $('#lightToggle').onclick=()=>{const panel=$('#lightPanel');panel.hidden=!panel.hidden;$('#lightToggle').setAttribute('aria-expanded',String(!panel.hidden));draw()};
 for(const [slider,output] of [['lightAz','azOut'],['lightEl','elOut']])$('#'+slider).oninput=e=>{$('#'+output).value=e.target.value+'°';draw()};
-function mode(v){wire=v;$('#lighting').hidden=v;$('#solid').classList.toggle('on',!v);$('#wire').classList.toggle('on',v);$('#hint').textContent=v?'实线表示可见棱，虚线补出被遮挡的棱。':'观察顶面、侧面与方锥斜面的明暗分界。';draw()}
+const compass=$('#lightCompass');
+let lamp=null,lampFrame=0;
+function setLamp(az,el){
+ $('#lightAz').value=Math.round(((az+180)%360+360)%360-180);
+ $('#lightEl').value=Math.round(cap(el,10,85));
+ $('#azOut').value=$('#lightAz').value+'°';$('#elOut').value=$('#lightEl').value+'°';draw();
+}
+function stopLamp(){cancelAnimationFrame(lampFrame);lampFrame=0;lamp=null}
+compass.oncontextmenu=e=>e.preventDefault();
+compass.onpointerdown=e=>{
+ if(lamp||e.button!==0)return;
+ e.preventDefault();compass.setPointerCapture(e.pointerId);
+ lamp={id:e.pointerId,x:e.clientX,y:e.clientY,az:+$('#lightAz').value,el:+$('#lightEl').value,start:performance.now(),drag:false};
+ function orbit(t){if(!lamp||lamp.drag)return;
+   const elapsed=t-lamp.start-250;
+   if(elapsed>0)setLamp(lamp.az+elapsed*.04,lamp.el);
+   lampFrame=requestAnimationFrame(orbit);
+ }
+ lampFrame=requestAnimationFrame(orbit);
+};
+compass.onpointermove=e=>{
+ if(!lamp||lamp.id!==e.pointerId)return;
+ const dx=e.clientX-lamp.x,dy=e.clientY-lamp.y;
+ if(!lamp.drag&&Math.hypot(dx,dy)<3)return;
+ if(!lamp.drag){lamp.drag=true;cancelAnimationFrame(lampFrame);lamp.az=+$('#lightAz').value}
+ lamp.az+=dx*1.5;lamp.el=cap(lamp.el-dy,10,85);lamp.x=e.clientX;lamp.y=e.clientY;
+ setLamp(lamp.az,lamp.el);
+};
+compass.onpointerup=compass.onpointercancel=compass.onlostpointercapture=e=>{if(lamp?.id===e.pointerId)stopLamp()};
+window.addEventListener('blur',stopLamp);
+function mode(v){stopLamp();wire=v;$('#lighting').hidden=v;$('#solid').classList.toggle('on',!v);$('#wire').classList.toggle('on',v);$('#hint').textContent=v?'实线表示可见棱，虚线补出被遮挡的棱。':'观察顶面、侧面与方锥斜面的明暗分界。';draw()}
 $('#shape').onchange=()=>{
  const shape=$('#shape').value;
  for(const id of ['split','seam'])$('#'+id).disabled=shape!=='both';
@@ -261,7 +306,7 @@ function move(dx,dy,mode){
   else if(mode==='y')ry+=dx*.01;
   else if(mode==='z')rz+=dx*.01;
   else{angle-=dx*.009;eye+=dy*.005}
-  draw();
+  animateCamera();
 }
 canvas.oncontextmenu=e=>e.preventDefault();
 let previousTouch=null,mouseDrag=null;
@@ -276,7 +321,7 @@ function touchscreen(e){
  if(now.n===1){move(now.x-old.x,now.y-old.y,$('#gesture').value);return}
  const rect=canvas.getBoundingClientRect(),next=cap(zoom*now.d/Math.max(1,old.d),.02,2.7),factor=next/zoom;
  const cx=rect.left+rect.width/2,cy=rect.top+rect.height*.46;
- panX=now.x-cx-(old.x-cx-panX)*factor;panY=now.y-cy-(old.y-cy-panY)*factor;zoom=next;draw();
+ panX=now.x-cx-(old.x-cx-panX)*factor;panY=now.y-cy-(old.y-cy-panY)*factor;zoom=next;animateCamera();
 }
 for(const type of ['touchstart','touchmove','touchend','touchcancel'])canvas.addEventListener(type,touchscreen,{passive:false});
 canvas.onpointerdown=e=>{if(e.pointerType==='touch')return;canvas.setPointerCapture(e.pointerId);mouseDrag={x:e.clientX,y:e.clientY,mode:e.shiftKey||e.button===2?'pan':$('#gesture').value}};
